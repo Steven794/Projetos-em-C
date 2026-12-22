@@ -1,1 +1,52 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
+int main() {
+    srand(time(NULL)); // Garante números diferentes a cada execução
+
+    int numero;
+    int escolha;
+    int numero_sorteado;
+
+    printf("Bem-vindo ao jogo de adivinhar numeros!\n");
+
+    while (1) {
+        printf("\nEscolha o nivel de dificuldade:\n");
+        printf("[1] Facil (0 a 10)\n");
+        printf("[2] Medio (0 a 100)\n");
+        printf("[3] Dificil (0 a 500)\n");
+        printf("[4] Extreme (0 a 1000)\n");
+        printf("Opcao: ");
+        scanf("%d", &escolha);
+
+        if (escolha == 1) {
+            numero_sorteado = rand() % 11;
+        } else if (escolha == 2) {
+            numero_sorteado = rand() % 101;
+        } else if (escolha == 3) {
+            numero_sorteado = rand() % 501;
+        } else if (escolha == 4) {
+            numero_sorteado = rand() % 1001;
+        } else {
+            printf("Opcao invalida! Tente novamente.\n");
+            continue; // Volta para o inicio do menu
+        }
+
+        while (1) {
+            printf("Digite um numero: ");
+            scanf("%d", &numero);
+
+            if (numero == numero_sorteado) {
+                printf("Voce acertou, parabens!\n");
+                break;
+            } else if (numero < numero_sorteado) {
+                printf("E um numero mais alto.\n");
+            } else {
+                printf("E um numero mais baixo.\n");
+            }
+        }
+    }
+
+    return 0;
+}
