@@ -1,0 +1,58 @@
+#include <stdio.h>
+
+int main()
+{
+    char escolha;   
+    char posição;
+    int contador_x = 0;
+    int contador_o = 0;
+    char jogo_da_velha[3][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}};
+    printf("Bem-Vindo ao Jogo da Velha!\n");
+
+    while (1){
+        printf("Escolha\n[1] para X\n[2] para O\n ");
+        int numero;
+        scanf("%d", &numero);
+        if (numero == 1){
+            escolha == 'X';
+            break;
+        } else if (numero == 2){
+            escolha == 'O';
+            break;
+        } else{
+            printf("Digite uma das opções mostrada!");
+            continue;
+        }
+    }
+
+    for (int i=0; i<3; i++){
+        for (int j=0; j<3; j++){
+            printf("[%c]", jogo_da_velha[i][j]);
+        }
+        printf("\n");
+    }
+    while (1){
+        printf("Escolha onde deseja colocar digitando o numero:");
+        scanf("%c", &posição);
+        
+        for (int i=0; i<3; i++){
+            for (int j=0; j<3; j++){
+                
+                if (posição == "X" || posição == "O"){
+                    printf("Essa posição já foi usada.");
+                    break;
+                }
+                
+                if (posição == jogo_da_velha[i][j]){
+                    jogo_da_velha[i][j] = escolha;
+                }
+                
+                if (jogo_da_velha[i][j] == escolha){
+                    int contador += 1;
+                }
+            }
+        }
+    }
+    
+    return 0;
+}
