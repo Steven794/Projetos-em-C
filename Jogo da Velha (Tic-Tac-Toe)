@@ -1,23 +1,95 @@
 #include <stdio.h>
 
-int main()
-{
+int main(){
+
     char escolha;   
-    char posição;
+    char posicao;
     int contador_x = 0;
     int contador_o = 0;
     char jogo_da_velha[3][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}};
     printf("Bem-Vindo ao Jogo da Velha!\n");
 
+    const char* verificador(){
+        int verificar_vitoria_x = 0;
+        int verificar_vitoria_o = 0;
+
+        /*esse loop verificará se houve ou não vitoria na horizontal*/
+        for (int q=0; q<3; q++){
+            verificar_vitoria_x = 0;
+            verificar_vitoria_o = 0;
+            for (int i=0; i<3; i++){
+            
+                /*nessa parte essa condicional irá verificar se haverá vitoria na horizontal,ou seja, se houver 3 em um dos
+                contadores, então resultará na vitoria de um dos lados*/ 
+                if (jogo_da_velha[q][i] == 'X'){
+                    verificar_vitoria_x += 1;
+
+                } else if (jogo_da_velha[q][i] == 'O'){
+                    verificar_vitoria_o += 1;
+                }
+                if (verificar_vitoria_o == 3){
+                    return "Vitória do O";
+
+                } else if (verificar_vitoria_x == 3){
+                    return "Vitória do X";
+                }
+            }
+        }
+
+        for (int q=0; q<3; q++){
+            verificar_vitoria_x = 0;
+            verificar_vitoria_o = 0;
+            for (int i=0; i<3; i++){
+                if (jogo_da_velha[i][q] == 'X'){
+                    verificar_vitoria_x += 1;
+
+                } else if (jogo_da_velha[i][q] == 'O'){
+                    verificar_vitoria_o += 1;
+                }
+                if (verificar_vitoria_o == 3){
+                    return "Vitória do O";
+                    
+                } else if (verificar_vitoria_x == 3){
+                    return "Vitória do X";
+                }
+            }
+        }
+
+        for (int i=0; i<3; i++){
+            if (jogo_da_velha[i][i] == 'X'){
+                verificar_vitoria_x += 1;
+
+            } else if (jogo_da_velha[i][i] == 'O'){
+                verificar_vitoria_o += 1;
+            }
+        }
+        
+        int contador_subtrativo = 2;
+        for (int q=0; q<3; q++){
+            verificar_vitoria_x = 0;
+            verificar_vitoria_o = 0;
+            
+            if (jogo_da_velha[q][contador_subtrativo] == 'X'){
+                verificar_vitoria_x += 1;
+                contador_subtrativo -= 1;
+
+            } else if (jogo_da_velha[q][contador_subtrativo] == 'O'){
+                verificar_vitoria_o += 1;
+                contador_subtrativo -= 1;
+
+            }
+        }
+    }
+
     while (1){
         printf("Escolha\n[1] para X\n[2] para O\n");
         int numero;
-        scanf("%d", &numero);
+        scanf(" %d", &numero);
         if (numero == 1){
-            escolha == 'X';
+            escolha = 'X';
             break;
         } else if (numero == 2){
-            escolha == 'O';
+            escolha = 'O';
             break;
         } else{
             printf("Digite uma das opções mostrada!");
@@ -25,25 +97,34 @@ int main()
         }
     }
 
-    for (int i=0; i<3; i++){
-        for (int j=0; j<3; j++){
-            printf("[%c]", jogo_da_velha[i][j]);
-        }
-        printf("\n");
-    }
     while (1){
+        for (int i=0; i<3; i++){
+            for (int j=0; j<3; j++){
+                printf("[%c]", jogo_da_velha[i][j]);
+
+                if (i == j && (jogo_da_velha[i][j] == 'X' || jogo_da_velha[i][j] == 'O')){
+                    printf("Fim de jogo")
+                } else if ()
+            }
+            printf("\n");
+        }
+        
+        if (contador_o == 5 && contador_x == 4 || contador_x == 5 && contador_o == 4){
+            break;
+        } 
         printf("Escolha onde deseja colocar digitando o numero:");
-        scanf("%c", &posição);
+        scanf(" %c", &posicao);
         
         for (int i=0; i<3; i++){
             for (int j=0; j<3; j++){
                 
-                if (posição == 'X' || posição == 'O'){
+                if (posicao == 'X' || posicao == 'O'){
                     printf("Essa posição já foi usada.");
                     break;
                     
-                } else{
+                } else if(jogo_da_velha[i][j] == posicao){
                     jogo_da_velha[i][j] = escolha;
+
                     if (escolha == 'X'){
                         contador_x += 1;
                     } else {
